@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 60px auto;
+            background: white;
+            padding: 40px 25px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .success-icon {
+            font-size: 65px;
+            color: #16a34a;
+        }
+
+        h1 {
+            color: #16a34a;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .order-id {
+            font-weight: bold;
+            color: #222;
+        }
+
+        a {
+            display: inline-block;
+            margin: 12px 5px 0;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        a:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="success-icon">✓</div>
+
+    <h1>Order Placed Successfully!</h1>
+
+    <p>Thank you for shopping with us.</p>
+
+    <p>
+        Your order ID is:
+        <span class="order-id">#{{ order.id }}</span>
+    </p>
+
+    <p>Payment Method: Cash on Delivery</p>
+
+    <p>Your order will be processed soon.</p>
+
+    <a href="{% url 'my_orders' %}">My Orders</a>
+
+    <a href="{% url 'home' %}">Continue Shopping</a>
+
+</div>
+
+</body>
+</html>

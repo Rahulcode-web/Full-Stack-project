@@ -1,0 +1,73 @@
+
+{% extends 'store/admin_base.html' %}
+
+{% block title %}{{ title }} - E-Commerce Admin{% endblock %}
+
+{% block content %}
+
+<style>
+    .form-container {
+        max-width: 700px;
+        margin: auto;
+    }
+
+    .form-container h2 {
+        color: #172554;
+        margin-bottom: 20px;
+    }
+
+    .form-container form {
+        background: #f8fafc;
+        padding: 25px;
+        border-radius: 10px;
+    }
+
+    .form-container input,
+    .form-container textarea,
+    .form-container select {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0 18px;
+        box-sizing: border-box;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+    }
+
+    .form-container button {
+        background: #087cf0;
+        color: white;
+        padding: 12px 22px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 20px;
+        color: #087cf0;
+        text-decoration: none;
+    }
+</style>
+
+<div class="form-container">
+
+    <h2>{{ title }}</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Save Product</button>
+
+    </form>
+
+    <a href="{% url 'manage_products' %}" class="back-btn">
+        ← Back to Products
+    </a>
+
+</div>
+
+{% endblock %}

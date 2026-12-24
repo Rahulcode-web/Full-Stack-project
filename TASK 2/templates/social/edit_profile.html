@@ -1,0 +1,42 @@
+
+{% extends 'social/base.html' %}
+
+{% block title %}Edit Profile - ConnectHub{% endblock %}
+
+{% block content %}
+
+<div class="card form-card">
+
+    <h2>Edit Your Profile</h2>
+
+    <p>Update your personal information.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <h3>Personal Information</h3>
+
+        {{ user_form.as_p }}
+
+        <hr>
+
+        <h3>Profile Information</h3>
+
+        {{ profile_form.as_p }}
+
+        <button type="submit" class="btn">
+            Save Changes
+        </button>
+
+        <a href="{% url 'profile' request.user.username %}"
+           class="btn"
+           style="background:#64748b;">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

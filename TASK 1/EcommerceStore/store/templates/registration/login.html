@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - E-Commerce</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            padding-top: 60px;
+        }
+
+        .login-box {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 95%;
+            padding: 10px;
+            
+        }
+
+        button {
+            background: #222;
+            color: white;
+            padding: 12px;
+            width: 100%;
+            border: none;
+        }
+
+        .errorlist {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h2>Login to E-commerce Store</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    {% if form.errors %}
+        <p style="color:red;">
+            Invalid username or password.
+        </p>
+    {% endif %}
+
+    <p>Don't have an account?
+        <a href="/register/">Register</a>
+    </p>
+
+</div>
+
+</body>
+</html>

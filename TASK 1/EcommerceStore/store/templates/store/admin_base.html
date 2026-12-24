@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}E-Commerce Admin{% endblock %}</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #172554;
+            color: white;
+            position: fixed;
+            padding: 25px 15px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 14px;
+            margin: 7px 0;
+            border-radius: 7px;
+        }
+
+        .sidebar a:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .content {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            min-height: 300px;
+        }
+
+        @media(max-width: 600px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .main {
+                margin-left: 190px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>E-Commerce Admin</h2>
+
+        <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+        <a href="{% url 'manage_products' %}">Manage Products</a>
+        <a href="{% url 'add_product' %}">Add Product</a>
+        <a href="{% url 'manage_orders' %}">Manage Orders</a>
+        <a href="{% url 'manage_users' %}">Manage Users</a>
+        <a href="/admin/">Django Admin Panel</a>
+        <a href="{% url 'home' %}">View Store</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </aside>
+
+    <main class="main">
+        <div class="content">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </main>
+
+</body>
+</html>

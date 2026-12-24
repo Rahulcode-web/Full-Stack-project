@@ -1,0 +1,266 @@
+
+{% extends 'social/base.html' %}
+
+{% block content %}
+
+<div class="feed-container">
+
+    <h2 class="feed-title">Your Home Feed</h2>
+
+    {% for post in posts %}
+
+    <div class="post-card">
+
+        <div class="post-header">
+
+            <a href="{% url 'profile' post.user.username %}" class="user-info">
+
+                {% if post.user.profile.profile_image %}
+                    <img src="{{ post.user.profile.profile_image.url }}" class="profile-pic">
+                {% else %}
+                    <div class="profile-placeholder">
+                        {{ post.user.username|first|upper }}
+                    </div>
+                {% endif %}
+
+                <strong>{{ post.user.username }}</strong>
+
+            </a>
+
+            <small>{{ post.created_at|date:"d M Y, h:i A" }}</small>
+
+        </div>
+
+        <div class="post-content">
+
+            <p>{{ post.caption }}</p>
+
+            {% if post.image %}
+                <img src="{{ post.image.url }}" class="post-image">
+            {% endif %}
+
+        </div>
+
+        <div class="like-section">
+
+            {% if post.id in liked_post_ids %}
+
+                <form method="POST" action="{% url 'unlike_post' post.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.path }}">
+                    <button type="submit" class="heart-btn">❤️</button>
+                </form>
+
+            {% else %}
+
+                <form method="POST" action="{% url 'like_post' post.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.path }}">
+                    <button type="submit" class="like-btn">🤍 Like</button>
+                </form>
+
+            {% endif %}
+
+            <span>{{ post.likes.count }} Likes</span>
+
+        </div>
+
+        <div class="comments-section">
+
+            <h4>Comments ({{ post.comments.count }})</h4>
+
+            {% for comment in post.comments.all %}
+
+                <div class="comment">
+                    <strong>{{ comment.user.username }}</strong>
+                    <span>{{ comment.text }}</span>
+
+                    {% if comment.user == request.user %}
+                        <form method="POST" action="{% url 'delete_comment' comment.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.path }}">
+                            <button type="submit" class="delete-comment-btn">Delete</button>
+                        </form>
+                    {% endif %}
+                </div>
+
+            {% empty %}
+                <p class="no-comments">No comments yet.</p>
+            {% endfor %}
+
+            <form method="POST" action="{% url 'add_comment' post.id %}" class="comment-form">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <textarea name="text" rows="2" placeholder="Write a comment..." required></textarea>
+                <button type="submit">Comment</button>
+            </form>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+        <div class="empty-feed">
+            <h3>Your feed is empty!</h3>
+            <p>Follow other users or create your first post to see updates here.</p>
+            <a href="{% url 'create_post' %}">Create Your First Post</a>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+<style>
+.feed-container {
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+.feed-title {
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.post-card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.post-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #222;
+}
+
+.profile-pic, .profile-placeholder {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #087cf0;
+    color: white;
+    font-weight: bold;
+}
+
+.post-image {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    margin-top: 10px;
+    border-radius: 8px;
+}
+
+.like-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.like-section form {
+    margin: 0;
+}
+
+.like-btn, .heart-btn {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 17px;
+    padding: 5px;
+}
+
+.comments-section {
+    border-top: 1px solid #eee;
+    padding-top: 12px;
+}
+
+.comment {
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.comment strong {
+    margin-right: 6px;
+}
+
+.delete-comment-btn {
+    color: #dc2626;
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-left: 8px;
+}
+
+.comment-form {
+    margin-top: 12px;
+}
+
+.comment-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    resize: vertical;
+}
+
+.comment-form button {
+    margin-top: 8px;
+    padding: 8px 16px;
+    background: #087cf0;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.empty-feed {
+    text-align: center;
+    padding: 45px 20px;
+    background: white;
+    border-radius: 12px;
+}
+
+.empty-feed a {
+    display: inline-block;
+    background: #087cf0;
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 7px;
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+    .post-card {
+        padding: 14px;
+    }
+
+    .post-header {
+        align-items: flex-start;
+    }
+}
+</style>
+
+{% endblock %}

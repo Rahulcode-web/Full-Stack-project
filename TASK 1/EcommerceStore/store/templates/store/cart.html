@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Shopping Cart - E-Commerce</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px 15px;
+            color: #1e293b;
+        }
+
+        .page-title {
+            text-align: center;
+            color: #172554;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+
+        .cart-container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 22px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .product-info h3 {
+            margin-top: 0;
+            color: #172554;
+            font-size: 19px;
+        }
+
+        .product-info p {
+            color: #64748b;
+            margin: 8px 0;
+        }
+
+        .subtotal {
+            color: #2563eb !important;
+            font-weight: bold;
+        }
+
+        .quantity-form {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        input[type="number"] {
+            width: 75px;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 10px 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .remove {
+            background: #ef4444;
+        }
+
+        .remove:hover {
+            background: #dc2626;
+        }
+
+        .cart-summary {
+            margin-top: 25px;
+            padding: 22px;
+            background: #f8fafc;
+            border-radius: 10px;
+            text-align: right;
+        }
+
+        .total {
+            font-size: 25px;
+            font-weight: bold;
+            color: #172554;
+            margin-bottom: 20px;
+        }
+
+        .action-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .action-links a {
+            display: inline-block;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .continue {
+            color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .checkout {
+            color: white;
+            background: #16a34a;
+        }
+
+        .checkout:hover {
+            background: #15803d;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 45px 10px;
+        }
+
+        .empty-cart h2 {
+            color: #172554;
+        }
+
+        .empty-cart p {
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .page-title {
+                font-size: 25px;
+            }
+
+            .cart-container {
+                padding: 18px;
+            }
+
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .cart-summary {
+                text-align: center;
+            }
+
+            .action-links {
+                flex-direction: column;
+            }
+
+            .action-links a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1 class="page-title">My Shopping Cart 🛒</h1>
+
+<div class="cart-container">
+
+    {% for item in cart_items %}
+
+        <div class="cart-item">
+
+            <div class="product-info">
+
+                <h3>{{ item.product.name }}</h3>
+
+                <p>Price: ₹{{ item.product.price }}</p>
+
+                <p class="subtotal">
+                    Subtotal: ₹{{ item.subtotal }}
+                </p>
+
+            </div>
+
+            <div class="cart-actions">
+
+                <form method="POST"
+                      action="{% url 'update_cart' item.id %}"
+                      class="quantity-form">
+
+                    {% csrf_token %}
+
+                    <label>Quantity:</label>
+
+                    <input type="number"
+                           name="quantity"
+                           value="{{ item.quantity }}"
+                           min="1"
+                           max="{{ item.product.stock }}"
+                           required>
+
+                    <button type="submit">Update</button>
+
+                </form>
+
+                <br>
+
+                <form method="POST"
+                      action="{% url 'remove_from_cart' item.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="remove">
+                        Remove Item
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-cart">
+            <h2>Your Cart is Empty 🛒</h2>
+            <p>You haven't added any products to your cart yet.</p>
+
+            <a href="/" class="continue">
+                Start Shopping
+            </a>
+        </div>
+
+    {% endfor %}
+
+    {% if cart_items %}
+
+        <div class="cart-summary">
+
+            <div class="total">
+                Total: ₹{{ total }}
+            </div>
+
+            <div class="action-links">
+
+                <a href="/" class="continue">
+                    ← Continue Shopping
+                </a>
+
+                <a href="{% url 'checkout' %}" class="checkout">
+                    Proceed to Checkout →
+                </a>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

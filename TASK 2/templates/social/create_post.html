@@ -1,0 +1,121 @@
+
+{% extends 'social/base.html' %}
+
+{% block title %}Create Post - ConnectHub{% endblock %}
+
+{% block content %}
+
+<div class="card form-card create-post-card">
+
+    <h2>Create New Post 📸</h2>
+
+    <p>Share your thoughts and photos with everyone.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="post-actions">
+
+            <button type="submit" class="btn">
+                Publish Post
+            </button>
+
+            <a href="{% url 'home' %}" class="btn cancel-btn">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+<style>
+
+/* Create Post Page */
+
+.create-post-card {
+    max-width: 550px;
+    width: 100%;
+    margin: 30px auto;
+    padding: 25px;
+}
+
+.create-post-card h2 {
+    color: #1e293b;
+    margin-bottom: 10px;
+}
+
+.create-post-card p {
+    color: #64748b;
+}
+
+.create-post-card textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    resize: vertical;
+}
+
+.create-post-card input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.post-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.cancel-btn {
+    background: #64748b;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+
+    .create-post-card {
+        max-width: 95%;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 500px) {
+
+    .create-post-card {
+        max-width: 100%;
+        margin: 15px auto;
+        padding: 16px;
+    }
+
+    .create-post-card h2 {
+        font-size: 21px;
+    }
+
+    .post-actions {
+        flex-direction: column;
+    }
+
+    .post-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+}
+
+</style>
+
+{% endblock %}

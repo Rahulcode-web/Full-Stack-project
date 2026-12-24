@@ -1,0 +1,95 @@
+
+{% extends 'social/base.html' %}
+
+{% block title %}Register - ConnectHub{% endblock %}
+
+{% block content %}
+
+<div class="card form-card register-card">
+
+    <h2>Create Your Account</h2>
+
+    <p>Join ConnectHub and connect with people.</p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Register
+        </button>
+
+    </form>
+
+    <p class="login-link">
+        Already have an account?
+        <a href="{% url 'login' %}">Login Here</a>
+    </p>
+
+</div>
+
+<style>
+
+/* Registration Page */
+
+.register-card {
+    max-width: 450px;
+    width: 100%;
+    margin: 30px auto;
+    padding: 28px;
+}
+
+.register-card h2 {
+    text-align: center;
+    color: #1e293b;
+}
+
+.register-card > p {
+    text-align: center;
+    color: #64748b;
+}
+
+.register-card input {
+    width: 100%;
+}
+
+.register-card button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.login-link {
+    margin-top: 20px;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+
+    .register-card {
+        max-width: 90%;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 500px) {
+
+    .register-card {
+        max-width: 100%;
+        margin: 15px auto;
+        padding: 18px;
+    }
+
+    .register-card h2 {
+        font-size: 21px;
+    }
+
+}
+
+</style>
+
+{% endblock %}

@@ -1,0 +1,417 @@
+
+{% extends 'store/admin_base.html' %}
+
+{% block title %}Dashboard - E-Commerce Admin{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .topbar {
+        margin-bottom: 25px;
+    }
+
+    .topbar h2 {
+        color: #172554;
+        margin-bottom: 8px;
+        font-size: 28px;
+    }
+
+    .topbar p {
+        color: #64748b;
+    }
+
+    /* Statistics Cards */
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        background: #f8fafc;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px #00000010;
+        border-left: 4px solid #2563eb;
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 5px 15px #00000015;
+    }
+
+    .card h3 {
+        color: #64748b;
+        font-size: 15px;
+        margin-bottom: 15px;
+    }
+
+    .card p {
+        font-size: 28px;
+        font-weight: bold;
+        color: #172554;
+        overflow-wrap: anywhere;
+    }
+
+    .card:nth-child(2) {
+        border-left-color: #16a34a;
+    }
+
+    .card:nth-child(3) {
+        border-left-color: #9333ea;
+    }
+
+    .card:nth-child(4) {
+        border-left-color: #ea580c;
+    }
+
+    .card:nth-child(5) {
+        border-left-color: #dc2626;
+    }
+
+    .card:nth-child(6) {
+        border-left-color: #0891b2;
+    }
+
+    /* Dashboard Sections */
+
+    .dashboard-section {
+        background: white;
+        padding: 22px;
+        margin-top: 25px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px #00000010;
+        overflow-x: auto;
+    }
+
+    .dashboard-section h3 {
+        color: #172554;
+        margin-bottom: 18px;
+    }
+
+    .dashboard-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 500px;
+    }
+
+    .dashboard-table th,
+    .dashboard-table td {
+        padding: 13px;
+        text-align: left;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .dashboard-table th {
+        background: #f8fafc;
+        color: #475569;
+    }
+
+    .dashboard-table tr:hover {
+        background: #f8fafc;
+    }
+
+    .stock-warning {
+        color: #dc2626;
+        font-weight: bold;
+    }
+
+    .status-pending {
+        color: #d97706;
+        font-weight: bold;
+    }
+
+    .status-delivered {
+        color: #16a34a;
+        font-weight: bold;
+    }
+
+    /* Responsive Design */
+
+    @media(max-width: 1000px) {
+        .cards {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media(max-width: 600px) {
+        .cards {
+            grid-template-columns: 1fr;
+        }
+
+        .topbar h2 {
+            font-size: 23px;
+        }
+
+        .card {
+            padding: 20px;
+        }
+    }
+
+</style>
+
+
+<!-- Dashboard Heading -->
+
+<div class="topbar">
+
+    <h2>Dashboard Overview</h2>
+
+    <p>Welcome to E-Commerce Admin Panel</p>
+
+</div>
+
+
+<!-- Statistics Cards -->
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Products</h3>
+        <p>{{ total_products }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Orders</h3>
+        <p>{{ total_orders }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Customers</h3>
+        <p>{{ total_users }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Sales</h3>
+        <p>₹{{ total_sales }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Pending Orders</h3>
+        <p>{{ pending_orders }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Delivered Orders</h3>
+        <p>{{ delivered_orders }}</p>
+    </div>
+
+</div>
+
+
+<!-- Recent Orders -->
+
+<div class="dashboard-section">
+
+    <h3>Recent Orders</h3>
+
+    <table class="dashboard-table">
+
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for order in recent_orders %}
+
+            <tr>
+                <td>#{{ order.id }}</td>
+
+                <td>{{ order.full_name }}</td>
+
+                <td>₹{{ order.total_amount }}</td>
+
+                <td class="{% if order.status == 'Pending' %}status-pending{% elif order.status == 'Delivered' %}status-delivered{% endif %}">
+                    {{ order.status }}
+                </td>
+
+                <td>{{ order.created_at|date:"d M Y" }}</td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="5">No orders found.</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+<!-- Low Stock Products -->
+
+<div class="dashboard-section">
+
+    <h3>Low Stock Products ⚠️</h3>
+
+    <table class="dashboard-table">
+
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Available Stock</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for product in low_stock_products %}
+
+            <tr>
+                <td>{{ product.name }}</td>
+
+                <td>{{ product.category }}</td>
+
+                <td>₹{{ product.price }}</td>
+
+                <td class="stock-warning">
+                    {{ product.stock }}
+                </td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="4">
+                    All products have sufficient stock.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+<!-- Sales Analytics -->
+
+<div class="dashboard-section">
+
+    <h3>Monthly Sales Analytics 📊</h3>
+
+    <canvas id="salesChart"></canvas>
+
+</div>
+
+
+<!-- Orders Analytics -->
+
+<div class="dashboard-section">
+
+    <h3>Monthly Orders Analytics 📈</h3>
+
+    <canvas id="ordersChart"></canvas>
+
+</div>
+
+
+<!-- Chart Data -->
+
+{{ chart_labels|json_script:"chart-labels" }}
+{{ sales_data|json_script:"sales-data" }}
+{{ orders_data|json_script:"orders-data" }}
+
+
+<!-- Chart.js Library -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    const labels = JSON.parse(
+        document.getElementById('chart-labels').textContent
+    );
+
+    const salesData = JSON.parse(
+        document.getElementById('sales-data').textContent
+    );
+
+    const ordersData = JSON.parse(
+        document.getElementById('orders-data').textContent
+    );
+
+
+    // Monthly Sales Chart
+
+    new Chart(document.getElementById('salesChart'), {
+
+        type: 'bar',
+
+        data: {
+            labels: labels,
+
+            datasets: [{
+                label: 'Monthly Sales (₹)',
+                data: salesData,
+                backgroundColor: '#2563eb',
+                borderRadius: 6
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+
+    });
+
+
+    // Monthly Orders Chart
+
+    new Chart(document.getElementById('ordersChart'), {
+
+        type: 'line',
+
+        data: {
+            labels: labels,
+
+            datasets: [{
+                label: 'Total Orders',
+                data: ordersData,
+                borderColor: '#16a34a',
+                backgroundColor: '#16a34a',
+                tension: 0.3,
+                fill: false
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+
+    });
+
+</script>
+{% endblock %}

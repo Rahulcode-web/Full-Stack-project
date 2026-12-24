@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders - E-Commerce</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px 15px;
+            color: #1e293b;
+        }
+
+        .page-title {
+            text-align: center;
+            color: #172554;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .order-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 15px;
+        }
+
+        .order-header h2 {
+            color: #172554;
+            margin: 0;
+        }
+
+        .status-badge {
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .processing {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .shipped {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .delivered {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .cancelled {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .order-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 20px 0;
+        }
+
+        .detail-box {
+            background: #f8fafc;
+            padding: 13px;
+            border-radius: 8px;
+        }
+
+        .detail-box strong {
+            display: block;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .detail-box p {
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .payment-value {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        h3 {
+            color: #172554;
+        }
+
+        .tracking {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            gap: 5px;
+        }
+
+        .step {
+            text-align: center;
+            flex: 1;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        .step-circle {
+            width: 34px;
+            height: 34px;
+            line-height: 34px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: #64748b;
+            margin: 0 auto 10px;
+            font-weight: bold;
+        }
+
+        .step.completed .step-circle,
+        .step.active .step-circle {
+            background: #16a34a;
+            color: white;
+        }
+
+        .step.completed,
+        .step.active {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .cancelled-message {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .product {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .product p {
+            margin: 5px 0;
+        }
+
+        .product-name {
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .product-price {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .order-total {
+            text-align: right;
+            font-size: 23px;
+            font-weight: bold;
+            color: #172554;
+            margin-top: 20px;
+        }
+
+        .continue {
+            display: inline-block;
+            margin-top: 10px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .continue:hover {
+            background: #1d4ed8;
+        }
+
+        .empty-orders {
+            background: white;
+            text-align: center;
+            padding: 45px 20px;
+            border-radius: 12px;
+        }
+
+        .empty-orders h2 {
+            color: #172554;
+        }
+
+        .empty-orders p {
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .page-title {
+                font-size: 26px;
+            }
+
+            .order-card {
+                padding: 18px;
+            }
+
+            .order-details {
+                grid-template-columns: 1fr;
+            }
+
+            .tracking {
+                gap: 2px;
+            }
+
+            .step {
+                font-size: 10px;
+            }
+
+            .step-circle {
+                width: 28px;
+                height: 28px;
+                line-height: 28px;
+            }
+
+            .product {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .order-total {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1 class="page-title">My Orders 📦</h1>
+
+<div class="container">
+
+    {% for order in orders %}
+
+    <div class="order-card">
+
+        <div class="order-header">
+
+            <h2>Order #{{ order.id }}</h2>
+
+            <span class="status-badge {{ order.status|lower }}">
+                {{ order.status }}
+            </span>
+
+        </div>
+        {% if order.status == 'Pending' %}
+
+<form method="POST" action="{% url 'cancel_order' order.id %}"
+      onsubmit="return confirm('Are you sure you want to cancel this order?');">
+
+    {% csrf_token %}
+
+    <button type="submit" style="
+        background: #dc2626;
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 15px;
+    ">
+        Cancel Order
+    </button>
+
+</form>
+
+{% endif %}
+
+        <div class="order-details">
+
+            <div class="detail-box">
+                <strong>ORDER DATE</strong>
+                <p>{{ order.created_at|date:"d M Y" }}</p>
+            </div>
+
+            <div class="detail-box">
+                <strong>CUSTOMER NAME</strong>
+                <p>{{ order.full_name }}</p>
+            </div>
+
+            <div class="detail-box">
+                <strong>DELIVERY ADDRESS</strong>
+                <p>{{ order.address }}</p>
+            </div>
+
+            <div class="detail-box">
+                <strong>ORDER TOTAL</strong>
+                <p>₹{{ order.total_amount }}</p>
+            </div>
+
+            <div class="detail-box">
+                <strong>PAYMENT METHOD</strong>
+                <p class="payment-value">
+                    {{ order.get_payment_method_display }}
+                </p>
+            </div>
+
+        </div>
+
+        <h3>Order Tracking</h3>
+
+        {% if order.status == 'Cancelled' %}
+
+            <div class="cancelled-message">
+                Your order has been cancelled.
+            </div>
+
+        {% else %}
+
+        <div class="tracking">
+
+            <div class="step {% if order.status == 'Pending' %}active{% elif order.status == 'Processing' or order.status == 'Shipped' or order.status == 'Delivered' %}completed{% endif %}">
+                <div class="step-circle">1</div>
+                Pending
+            </div>
+
+            <div class="step {% if order.status == 'Processing' %}active{% elif order.status == 'Shipped' or order.status == 'Delivered' %}completed{% endif %}">
+                <div class="step-circle">2</div>
+                Processing
+            </div>
+
+            <div class="step {% if order.status == 'Shipped' %}active{% elif order.status == 'Delivered' %}completed{% endif %}">
+                <div class="step-circle">3</div>
+                Shipped
+            </div>
+
+            <div class="step {% if order.status == 'Delivered' %}active{% endif %}">
+                <div class="step-circle">4</div>
+                Delivered
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <h3>Ordered Products</h3>
+
+        {% for item in order.items.all %}
+
+        <div class="product">
+
+            <div>
+                <p class="product-name">
+                    {% if item.product %}
+                        {{ item.product.name }}
+                    {% else %}
+                        Product no longer available
+                    {% endif %}
+                </p>
+
+                <p>Quantity: {{ item.quantity }}</p>
+            </div>
+
+            <p class="product-price">
+                ₹{{ item.price }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+        <div class="order-total">
+            Total: ₹{{ order.total_amount }}
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty-orders">
+        <h2>No Orders Found! 📦</h2>
+        <p>You have not placed any orders yet.</p>
+
+        <a href="/" class="continue">
+            Start Shopping
+        </a>
+    </div>
+
+    {% endfor %}
+
+    <a href="/" class="continue">
+        ← Continue Shopping
+    </a>
+
+</div>
+
+</body>
+</html>

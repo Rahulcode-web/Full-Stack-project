@@ -1,0 +1,42 @@
+
+{% extends 'social/base.html' %}
+
+{% block title %}Edit Post - ConnectHub{% endblock %}
+
+{% block content %}
+
+<div class="card form-card">
+
+    <h2>Edit Your Post ✏️</h2>
+
+    {% if post.image %}
+        <p>Current Image:</p>
+
+        <img
+            src="{{ post.image.url }}"
+            alt="Current post image"
+            style="width:100%; max-height:250px; object-fit:cover; border-radius:8px;"
+        >
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Update Post
+        </button>
+
+        <a href="{% url 'profile' request.user.username %}"
+           class="btn"
+           style="background:#64748b;">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

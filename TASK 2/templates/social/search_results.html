@@ -1,0 +1,75 @@
+
+{% extends 'social/base.html' %}
+
+{% block title %}Search Users - ConnectHub{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Search Results 🔍</h2>
+
+        {% if query %}
+
+            <p>Results for: <strong>{{ query }}</strong></p>
+
+            {% for person in users %}
+
+                <div class="search-user">
+
+                    <div>
+                        <strong>{{ person.username }}</strong>
+
+                        <p>
+                            {{ person.first_name }} {{ person.last_name }}
+                        </p>
+                    </div>
+
+                    <a href="{% url 'profile' person.username %}" class="btn">
+                        View Profile
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <p>No users found.</p>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>Enter a username to search.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<style>
+.search-user {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.search-user p {
+    margin: 5px 0 0;
+    color: #64748b;
+}
+
+@media(max-width: 500px) {
+    .search-user {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+
+{% endblock %}

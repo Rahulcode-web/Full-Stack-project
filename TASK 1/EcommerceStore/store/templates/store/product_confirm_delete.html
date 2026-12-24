@@ -1,0 +1,76 @@
+
+{% extends 'store/admin_base.html' %}
+
+{% block title %}Delete Product - E-COmmerce Admin{% endblock %}
+
+{% block content %}
+
+<style>
+    .delete-container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 30px;
+        background: #f8fafc;
+        border-radius: 10px;
+        text-align: center;
+    }
+
+    .delete-container h2 {
+        color: #dc3545;
+        margin-bottom: 20px;
+    }
+
+    .delete-container p {
+        font-size: 17px;
+        margin-bottom: 25px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 5px;
+        text-decoration: none;
+        cursor: pointer;
+        margin: 5px;
+        font-size: 15px;
+    }
+
+    .delete-btn {
+        background: #dc3545;
+        color: white;
+    }
+
+    .cancel-btn {
+        background: #64748b;
+        color: white;
+    }
+</style>
+
+<div class="delete-container">
+
+    <h2>Delete Product</h2>
+
+    <p>
+        Are you sure you want to delete
+        <strong>{{ product.name }}</strong>?
+    </p>
+
+    <p>This action cannot be undone.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit" class="btn delete-btn">
+            Yes, Delete Product
+        </button>
+
+        <a href="{% url 'manage_products' %}"
+           class="btn cancel-btn">
+            Cancel
+        </a>
+    </form>
+
+</div>
+
+{% endblock %}
